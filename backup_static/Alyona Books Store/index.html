@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alyona - Toko Buku & Imajinasi</title>
+    
+    <!-- FontAwesome Icons & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR (GLASSMORPHISM) -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo-container">
+                <img src="ALYONA.png" alt="Alyona Logo" class="logo-img">
+            </a>
+            
+            <div class="dropdown">
+                <button onclick="toggleKategori()" class="dropbtn">
+                    Kategori <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="menuKategori" class="dropdown-content">
+                    <a href="javascript:void(0)" onclick="filterKategori('Teknologi')">Teknologi</a>
+                    <a href="javascript:void(0)" onclick="filterKategori('Bisnis')">Bisnis</a>
+                    <a href="javascript:void(0)" onclick="filterKategori('Novel')">Novel</a>
+                    <a href="javascript:void(0)" onclick="filterKategori('Self Development')">Self Development</a>
+                </div>
+            </div>
+
+            <a href="javascript:void(0)" onclick="filterKategori('Semua')" class="nav-link">Home</a>
+            <a href="javascript:void(0)" onclick="filterBestSeller()" class="nav-link">Best Seller</a>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cari Judul Buku atau Penulis...">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <!-- Theme Mode Toggle -->
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Ubah Mode Layar">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Cart Trigger -->
+            <a href="#" class="icon-link" title="Keranjang" onclick="openCart(); return false;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+            
+            <!-- Account Section -->
+            <div id="userSection" style="display: flex; align-items: center; gap: 10px;">
+                <a href="#" id="userDisplay" title="Akun" onclick="openLogin(); return false;">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+                <button id="btnSignOut" onclick="logout()" style="display:none; background:none; border:none; color:#f43f5e; cursor:pointer; font-size: 16px;" title="Keluar">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <header class="hero">
+        <div class="hero-overlay">
+            <h1>Every book holds a little magic waiting to be discovered.</h1>
+            <p>Ruang baca digital dengan koleksi pilihan terbaik untuk memicu imajinasimu.</p>
+        </div>
+    </header>
+
+    <!-- MAIN PRODUCT GRID -->
+    <main class="section">
+        <h2 id="sectionTitle">Semua Koleksi</h2>
+        <div class="book-grid" id="bookDisplay">
+            
+            <!-- Book 1 -->
+            <article class="book" data-category="Novel" onclick="openBookDetail('seporsi-mie-ayam')">
+                <div class="book-img-container">
+                    <span class="badge-category">Novel</span>
+                    <span class="badge-discount">Diskon 10%</span>
+                    <img src="seporsi mie ayam sebelum mati.jpg" alt="Seporsi Mie Ayam">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Silvester</span>
+                    <h3>Seporsi Mie Ayam Sebelum Mati</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.8 <span>(120 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 95.000</span>
+                        <span class="stock-indicator stock-low">Sisa 5 pcs</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Seporsi Mie Ayam Sebelum Mati', 95000, 'seporsi-mie-ayam')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 2 -->
+             <article class="book" data-category="Novel" onclick="openBookDetail('filosofi-teras')">
+                <div class="book-img-container">
+                    <span class="badge-category">Novel</span>
+                    <img src="Filosofi Teras.jpg" alt="Filosofi Teras">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Henry Manampiring</span>
+                    <h3>Filosofi Teras</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.9 <span>(340 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 99.000</span>
+                        <span class="stock-indicator stock-ok">Stok Tersedia</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Filosofi Teras', 99000, 'filosofi-teras')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 3 -->
+            <article class="book" data-category="Novel" onclick="openBookDetail('merindu-cahaya')">
+                <div class="book-img-container">
+                    <span class="badge-category">Novel</span>
+                    <span class="badge-discount">Diskon 15%</span>
+                    <img src="merindu cahaya de amstel.jpg" alt="Merindu Cahaya De Amstel">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Arumi Ekowati</span>
+                    <h3>Merindu Cahaya De Amstel</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.7 <span>(95 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 90.000</span>
+                        <span class="stock-indicator stock-low">Sisa 3 pcs</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Merindu Cahaya De Amstel', 90000, 'merindu-cahaya')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 4 -->
+            <article class="book" data-category="Novel" onclick="openBookDetail('laut-bercerita')">
+                <div class="book-img-container">
+                    <span class="badge-category">Novel</span>
+                    <img src="laut bercerita.jpg" alt="Laut Bercerita">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Leila S. Chudori</span>
+                    <h3>Laut Bercerita</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>5.0 <span>(412 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 85.000</span>
+                        <span class="stock-indicator stock-ok">Stok Tersedia</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Laut Bercerita', 85000, 'laut-bercerita')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 5 -->
+            <article class="book" data-category="Teknologi" onclick="openBookDetail('sinyal-digital')">
+                <div class="book-img-container">
+                    <span class="badge-category">Teknologi</span>
+                    <img src="pengolahan sinyal digital.jpg" alt="Pengolahan Sinyal Digital">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Dr. Eng. Wahyu</span>
+                    <h3>Pengolahan Sinyal Digital</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.5 <span>(40 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 95.000</span>
+                        <span class="stock-indicator stock-low">Sisa 4 pcs</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Pengolahan Sinyal Digital', 95000, 'sinyal-digital')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 6 -->
+            <article class="book" data-category="Teknologi" onclick="openBookDetail('algoritma-pemrograman')">
+                <div class="book-img-container">
+                    <span class="badge-category">Teknologi</span>
+                    <span class="badge-discount">Diskon 5%</span>
+                    <img src="Algortima pemograman.jpg" alt="Algoritma Pemrograman">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Rinaldi Munir</span>
+                    <h3>Algoritma Pemrograman</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.8 <span>(180 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 105.000</span>
+                        <span class="stock-indicator stock-ok">Stok Tersedia</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Algoritma Pemrograman', 105000, 'algoritma-pemrograman')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 7 -->
+            <article class="book" data-category="Bisnis" onclick="openBookDetail('basis-data')">
+                <div class="book-img-container">
+                    <span class="badge-category">Bisnis</span>
+                    <img src="Manajemen Basis Data.jpg" alt="Manajemen Basis Data">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Prof. Budi</span>
+                    <h3>Manajemen Basis Data</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.6 <span>(65 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 95.000</span>
+                        <span class="stock-indicator stock-ok">Stok Tersedia</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Manajemen Basis Data', 95000, 'basis-data')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 8 -->
+            <article class="book" data-category="Bisnis" onclick="openBookDetail('digital-trading')">
+                <div class="book-img-container">
+                    <span class="badge-category">Bisnis</span>
+                    <span class="badge-discount">Diskon 10%</span>
+                    <img src="Perkembangan Digital Trading dan Ekosistemnya di Indonesia Membangun Optimisme Ekonomi Melalui Akselerasi Digital.jpg" alt="Digital Trading">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Riko Sanjaya</span>
+                    <h3>Digital Trading di Indonesia</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.4 <span>(28 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 85.000</span>
+                        <span class="stock-indicator stock-low">Sisa 2 pcs</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Digital Trading Indonesia', 85000, 'digital-trading')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 9 -->
+            <article class="book" data-category="Self Development" onclick="openBookDetail('menulis-membaca')">
+                <div class="book-img-container">
+                    <span class="badge-category">Self Dev</span>
+                    <img src="Menulis Membaca Kehidupan.jpg" alt="Menulis Membaca Kehidupan">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">M. Aan Mansyur</span>
+                    <h3>Menulis Membaca Kehidupan</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.7 <span>(84 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 80.000</span>
+                        <span class="stock-indicator stock-ok">Stok Tersedia</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Menulis Membaca Kehidupan', 80000, 'menulis-membaca')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+
+            <!-- Book 10 -->
+            <article class="book" data-category="Self Development" onclick="openBookDetail('potensi-diri')">
+                <div class="book-img-container">
+                    <span class="badge-category">Self Dev</span>
+                    <img src="Temukan Potensi Dirimu Motivasi dan Pengembangan Diri Anak Muda.jpg" alt="Temukan Potensi Dirimu">
+                </div>
+                <div class="book-info">
+                    <span class="book-author">Aditya Pratama</span>
+                    <h3>Temukan Potensi Dirimu</h3>
+                    <div class="book-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>4.8 <span>(144 Ulasan)</span></span>
+                    </div>
+                    <div class="price-row">
+                        <span class="price">Rp 95.000</span>
+                        <span class="stock-indicator stock-ok">Stok Tersedia</span>
+                    </div>
+                    <button class="btn-add" onclick="event.stopPropagation(); addCart('Temukan Potensi Dirimu', 95000, 'potensi-diri')">
+                        <i class="fa-solid fa-cart-plus"></i> Tambah
+                    </button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- MODAL 1: KERANJANG BELANJA -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></span>
+            <h2>Keranjang Belanja</h2>
+            
+            <ul id="cartItems"></ul>
+
+            <!-- Promo Coupon Input -->
+            <div class="coupon-section">
+                <input type="text" id="couponInput" placeholder="Kupon diskon (misal: ALYONA20)">
+                <button class="btn-coupon" onclick="applyCoupon()">Pasang</button>
+            </div>
+
+            <!-- Detailed Total Payment -->
+            <div class="total-container">
+                <div class="total-row">
+                    <span>Subtotal Produk:</span>
+                    <span id="subtotalPrice">Rp 0</span>
+                </div>
+                <div class="total-row">
+                    <span>Potongan Diskon:</span>
+                    <span id="discountPrice" style="color: var(--danger); font-weight:700;">- Rp 0</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total Pembayaran:</span>
+                    <span id="grandTotalPrice">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-checkout" onclick="checkout()">
+                    <i class="fa-solid fa-credit-card"></i> Lanjut Ke Pembayaran
+                </button>
+                <button class="btn-tutup" onclick="closeCart()">Kembali Belanja</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DETAIL ALAMAT & METODE PEMBAYARAN -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content" style="max-width: 520px;">
+            <span class="close" onclick="closePayment()"><i class="fa-solid fa-xmark"></i></span>
+            <h2>Informasi Pengiriman & Pembayaran</h2>
+            
+            <!-- Shipping Details Form -->
+            <div class="checkout-grid">
+                <div class="form-group">
+                    <label for="buyerName">Nama Lengkap Penerima</label>
+                    <input type="text" id="buyerName" placeholder="Masukkan nama penerima" required>
+                </div>
+                <div class="form-group">
+                    <label for="buyerPhone">Nomor Telepon</label>
+                    <input type="tel" id="buyerPhone" placeholder="Contoh: 081234567890" required>
+                </div>
+                <div class="form-group">
+                    <label for="buyerEmail">Alamat Email</label>
+                    <input type="email" id="buyerEmail" placeholder="Contoh: budi@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="buyerAddress">Alamat Pengiriman Lengkap</label>
+                    <textarea id="buyerAddress" placeholder="Nama jalan, nomor rumah, RT/RW, kecamatan, kota/kabupaten" style="resize: none; height: 75px;" required></textarea>
+                </div>
+            </div>
+            
+            <!-- Bill summary container -->
+            <div id="paymentDetails" style="width: 100%; margin: 5px 0 15px 0;"></div>
+            
+            <!-- Payment Method Select -->
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label for="paymentMethod">Metode Pembayaran</label>
+                <select id="paymentMethod">
+                    <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
+                    <option value="Transfer Bank (Mandiri)">Transfer Bank (Mandiri)</option>
+                    <option value="E-Wallet (GoPay/OVO)">E-Wallet (GoPay/OVO)</option>
+                    <option value="QRIS">QRIS / LinkAja</option>
+                </select>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-confirm" onclick="processPayment()">
+                    <i class="fa-solid fa-lock"></i> Konfirmasi & Bayar
+                </button>
+                <button class="btn-tutup" onclick="closePayment()">Kembali ke Keranjang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: INVOICE & ORDER PROGRESS TRACKER -->
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div id="invoiceModalContent" style="width: 100%;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: LOGIN AKUN -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()"><i class="fa-solid fa-xmark"></i></span>
+            <h2>Masuk ke Akun Anda</h2>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 25px;">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+            <button class="btn-login" onclick="login()">Masuk</button>
+        </div>
+    </div>
+
+    <!-- MODAL 5: DETAIL BUKU -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content" style="max-width: 680px;">
+            <span class="close" onclick="closeBookDetail()"><i class="fa-solid fa-xmark"></i></span>
+            <h2>Detail Koleksi Buku</h2>
+            <div class="modal-detail-layout" id="detailModalLayout">
+                <!-- Diisi dinamis via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="ALYONA.png" alt="Alyona Logo" class="footer-logo">
+                <p>Membawa keajaiban literasi langsung ke genggamanmu. Temukan koleksi buku terbaik dengan kenyamanan berbelanja online hanya di Alyona E-Bookstore.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Hubungi Kami</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Jl. Imajinasi No. 123, Jakarta</li>
+                    <li><i class="fa-solid fa-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="fa-solid fa-envelope"></i> hello@alyona.com</li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h3>Bantuan</h3>
+                <ul>
+                    <li><a href="#">Cara Pembelian</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Alyona E-Bookstore. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
